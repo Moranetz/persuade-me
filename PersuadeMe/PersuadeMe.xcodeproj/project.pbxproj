@@ -1,0 +1,420 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10001001000100010001 /* PersuadeMeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001001000100010002 /* PersuadeMeApp.swift */; };
+		A10002001000200010001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002001000200010002 /* ContentView.swift */; };
+		A10003001000300010001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10003001000300010002 /* Assets.xcassets */; };
+		A10004001000400010001 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10004001000400010002 /* Preview Assets.xcassets */; };
+		A10005001000500010001 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10005001000500010002 /* Models.swift */; };
+		A10006001000600010001 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10006001000600010002 /* Theme.swift */; };
+		A10007001000700010001 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10007001000700010002 /* AppState.swift */; };
+		A10008001000800010001 /* ScenarioData.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10008001000800010002 /* ScenarioData.swift */; };
+		A10009001000900010001 /* SpeechManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10009001000900010002 /* SpeechManager.swift */; };
+		A10010001001000010001 /* ClaudeAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10010001001000010002 /* ClaudeAPIService.swift */; };
+		A10011001001100010001 /* LandingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10011001001100010002 /* LandingView.swift */; };
+		A10012001001200010001 /* SlotMachineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10012001001200010002 /* SlotMachineView.swift */; };
+		A10013001001300010001 /* ScenarioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10013001001300010002 /* ScenarioView.swift */; };
+		A10014001001400010001 /* BriefingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10014001001400010002 /* BriefingView.swift */; };
+		A10015001001500010001 /* RecordingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10015001001500010002 /* RecordingView.swift */; };
+		A10016001001600010001 /* ResultsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10016001001600010002 /* ResultsView.swift */; };
+		A10017001001700010001 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10017001001700010002 /* Components.swift */; };
+		A10018001001800010001 /* CharacterPortrait.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10018001001800010002 /* CharacterPortrait.swift */; };
+		A10019001001900010001 /* APIKeyOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10019001001900010002 /* APIKeyOnboardingView.swift */; };
+		A10020001002000010001 /* ReviewManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10020001002000010002 /* ReviewManager.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A10001001000100010002 /* PersuadeMeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersuadeMeApp.swift; sourceTree = "<group>"; };
+		A10002001000200010002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A10003001000300010002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10004001000400010002 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		A10005001000500010002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		A10006001000600010002 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A10007001000700010002 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		A10008001000800010002 /* ScenarioData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioData.swift; sourceTree = "<group>"; };
+		A10009001000900010002 /* SpeechManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechManager.swift; sourceTree = "<group>"; };
+		A10010001001000010002 /* ClaudeAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeAPIService.swift; sourceTree = "<group>"; };
+		A10011001001100010002 /* LandingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandingView.swift; sourceTree = "<group>"; };
+		A10012001001200010002 /* SlotMachineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotMachineView.swift; sourceTree = "<group>"; };
+		A10013001001300010002 /* ScenarioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioView.swift; sourceTree = "<group>"; };
+		A10014001001400010002 /* BriefingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefingView.swift; sourceTree = "<group>"; };
+		A10015001001500010002 /* RecordingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingView.swift; sourceTree = "<group>"; };
+		A10016001001600010002 /* ResultsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultsView.swift; sourceTree = "<group>"; };
+		A10017001001700010002 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		A10018001001800010002 /* CharacterPortrait.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterPortrait.swift; sourceTree = "<group>"; };
+		A10019001001900010002 /* APIKeyOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeyOnboardingView.swift; sourceTree = "<group>"; };
+		A10020001002000010002 /* ReviewManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewManager.swift; sourceTree = "<group>"; };
+		B10001001000100010001 /* PersuadeMe.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PersuadeMe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C10001001000100010001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D10001001000100010001 = {
+			isa = PBXGroup;
+			children = (
+				D10002001000200010001 /* PersuadeMe */,
+				D10003001000300010001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D10002001000200010001 /* PersuadeMe */ = {
+			isa = PBXGroup;
+			children = (
+				A10001001000100010002 /* PersuadeMeApp.swift */,
+				A10002001000200010002 /* ContentView.swift */,
+				A10005001000500010002 /* Models.swift */,
+				A10006001000600010002 /* Theme.swift */,
+				A10007001000700010002 /* AppState.swift */,
+				A10008001000800010002 /* ScenarioData.swift */,
+				A10009001000900010002 /* SpeechManager.swift */,
+				A10010001001000010002 /* ClaudeAPIService.swift */,
+				A10011001001100010002 /* LandingView.swift */,
+				A10012001001200010002 /* SlotMachineView.swift */,
+				A10013001001300010002 /* ScenarioView.swift */,
+				A10014001001400010002 /* BriefingView.swift */,
+				A10015001001500010002 /* RecordingView.swift */,
+				A10016001001600010002 /* ResultsView.swift */,
+				A10017001001700010002 /* Components.swift */,
+				A10018001001800010002 /* CharacterPortrait.swift */,
+				A10019001001900010002 /* APIKeyOnboardingView.swift */,
+				A10020001002000010002 /* ReviewManager.swift */,
+				A10003001000300010002 /* Assets.xcassets */,
+				D10004001000400010001 /* Preview Content */,
+			);
+			path = PersuadeMe;
+			sourceTree = "<group>";
+		};
+		D10003001000300010001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B10001001000100010001 /* PersuadeMe.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D10004001000400010001 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				A10004001000400010002 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10001001000100010001 /* PersuadeMe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10003001000300010001 /* Build configuration list for PBXNativeTarget "PersuadeMe" */;
+			buildPhases = (
+				E10002001000200010001 /* Sources */,
+				C10001001000100010001 /* Frameworks */,
+				E10003001000300010001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PersuadeMe;
+			productName = PersuadeMe;
+			productReference = B10001001000100010001 /* PersuadeMe.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E10004001000400010001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					E10001001000100010001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = F10001001000100010001 /* Build configuration list for PBXProject "PersuadeMe" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D10001001000100010001;
+			productRefGroup = D10003001000300010001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10001001000100010001 /* PersuadeMe */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E10003001000300010001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10004001000400010001 /* Preview Assets.xcassets in Resources */,
+				A10003001000300010001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E10002001000200010001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10001001000100010001 /* PersuadeMeApp.swift in Sources */,
+				A10002001000200010001 /* ContentView.swift in Sources */,
+				A10005001000500010001 /* Models.swift in Sources */,
+				A10006001000600010001 /* Theme.swift in Sources */,
+				A10007001000700010001 /* AppState.swift in Sources */,
+				A10008001000800010001 /* ScenarioData.swift in Sources */,
+				A10009001000900010001 /* SpeechManager.swift in Sources */,
+				A10010001001000010001 /* ClaudeAPIService.swift in Sources */,
+				A10011001001100010001 /* LandingView.swift in Sources */,
+				A10012001001200010001 /* SlotMachineView.swift in Sources */,
+				A10013001001300010001 /* ScenarioView.swift in Sources */,
+				A10014001001400010001 /* BriefingView.swift in Sources */,
+				A10015001001500010001 /* RecordingView.swift in Sources */,
+				A10016001001600010001 /* ResultsView.swift in Sources */,
+				A10017001001700010001 /* Components.swift in Sources */,
+				A10018001001800010001 /* CharacterPortrait.swift in Sources */,
+				A10019001001900010001 /* APIKeyOnboardingView.swift in Sources */,
+				A10020001002000010001 /* ReviewManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		F10004001000400010001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F10005001000500010001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F10006001000600010001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"PersuadeMe/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_CFBundleDisplayName = "Persuade Me";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "PersuadeMe needs microphone access to record your persuasion attempt for analysis.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "PersuadeMe uses speech recognition to transcribe your persuasion attempt in real time.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.melmarion.persuademe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F10007001000700010001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"PersuadeMe/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "";
+				INFOPLIST_KEY_CFBundleDisplayName = "Persuade Me";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "PersuadeMe needs microphone access to record your persuasion attempt for analysis.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "PersuadeMe uses speech recognition to transcribe your persuasion attempt in real time.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.melmarion.persuademe;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F10001001000100010001 /* Build configuration list for PBXProject "PersuadeMe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F10004001000400010001 /* Debug */,
+				F10005001000500010001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10003001000300010001 /* Build configuration list for PBXNativeTarget "PersuadeMe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F10006001000600010001 /* Debug */,
+				F10007001000700010001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+	};
+	rootObject = E10004001000400010001 /* Project object */;
+}
