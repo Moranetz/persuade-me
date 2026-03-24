@@ -3,3 +3,4 @@ dist/
 .parcel-cache/
 bundle.html
 .DS_Store
+.vercel

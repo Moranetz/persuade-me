@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 @main
 struct PersuadeMeApp: App {
@@ -9,6 +10,9 @@ struct PersuadeMeApp: App {
             ContentView()
                 .environment(appState)
                 .preferredColorScheme(.dark)
+                .onReceive(Timer.publish(every: 10, on: .main, in: .common).autoconnect()) { _ in
+                    ReviewManager.shared.addPlayTime(10)
+                }
         }
     }
 }

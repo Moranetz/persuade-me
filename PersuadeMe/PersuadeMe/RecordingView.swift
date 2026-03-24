@@ -168,8 +168,8 @@ struct RecordingView: View {
             await MainActor.run {
                 appState.analysis = result
                 appState.showBurst = true
-                ReviewManager.shared.incrementAnalysisCount()
-                ReviewManager.shared.checkAndPromptReview(score: result.overall_score)
+                // Review managed by play-time tracker
+                
 
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
                     appState.phase = .results
