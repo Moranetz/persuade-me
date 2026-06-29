@@ -368,9 +368,17 @@ export default function App() {
     setProcessingStep(`Reading ${scenario.character.name}'s reaction...`);
 
     try {
+      // BYOK: key stays in the browser, sent only to Anthropic.
+      let key = "";
+      try { key = (localStorage.getItem("pm_anthropic_key") || "").trim(); } catch {}
+      if (!key && typeof window !== "undefined") {
+        key = (window.prompt("Paste your Anthropic API key to run the analysis. It stays in your browser and is sent only to Anthropic.") || "").trim();
+        if (key) { try { localStorage.setItem("pm_anthropic_key", key); } catch {} }
+      }
+      if (!key) throw new Error("Add your Anthropic API key to run the analysis.");
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
         body: JSON.stringify({
           model: "claude-sonnet-4-20250514",
           max_tokens: 3000,
