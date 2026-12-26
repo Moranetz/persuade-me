@@ -148,7 +148,7 @@ enum BriefingTab: String, CaseIterable {
         switch self {
         case .profile: return "Psych Profile"
         case .approach: return "Approach"
-        case .nlp: return "NLP & Influence"
+        case .nlp: return "Influence"
         }
     }
 }

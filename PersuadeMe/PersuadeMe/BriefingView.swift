@@ -179,11 +179,11 @@ struct BriefingView: View {
     private func nlpTab(_ scenario: Scenario) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 10) {
-                Text("NLP & Influence Patterns")
+                Text("Influence Patterns")
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(.white)
 
-                Text("These patterns operate below conscious awareness. Use them ethically.")
+                Text("People often notice these. Use the ones you'd be fine being caught using.")
                     .font(.system(size: 14))
                     .foregroundStyle(Theme.textMuted)
                     .italic()

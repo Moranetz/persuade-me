@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { Scenario, AnalysisResult, AppPhase } from "./types";
+import type { Scenario, AnalysisResult, AppPhase } from "./types";
 import { scenarios, getRandomScenario, categoryLabels, categoryColors, categoryIcons } from "./data/scenarios";
 
 /* ═══════════════════════════════════════════════════════
@@ -52,7 +52,7 @@ Analyze the transcript and return ONLY a JSON object (no markdown, no preamble):
   },
   "nlp_patterns": [
     {
-      "pattern": "<e.g. Pacing & Leading, Embedded Command, Presupposition, Anchoring, Pattern Interrupt, Reframing, Future Pacing, Yes-Set, Mirroring>",
+      "pattern": "<one of: Presupposition, Anchoring, Pattern Interrupt, Reframing, Mirroring, Plain Request, Common Ground, Picturing the Result. Never credit hidden commands or yes-sets>",
       "found": <boolean>,
       "explanation": "<what they did or could have done>",
       "example": "<specific phrase example>"
@@ -368,11 +368,20 @@ export default function App() {
     setProcessingStep(`Reading ${scenario.character.name}'s reaction...`);
 
     try {
+      // BYOK: key stays in the browser, sent only to Anthropic.
+      let key = "";
+      try { key = (localStorage.getItem("pm_anthropic_key") || "").trim(); } catch {}
+      if (!key && typeof window !== "undefined") {
+        key = (window.prompt("Paste your Anthropic API key to run the analysis. It stays in your browser and is sent only to Anthropic.") || "").trim();
+        if (key) { try { localStorage.setItem("pm_anthropic_key", key); } catch {} }
+      }
+      if (!key) throw new Error("Add your Anthropic API key to run the analysis.");
       const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
         body: JSON.stringify({
-          model: "claude-sonnet-4-20250514",
+          model: "claude-sonnet-5-5",
+          thinking: { type: "disabled" },
           max_tokens: 3000,
           system: buildSystemPrompt(scenario),
           messages: [{ role: "user", content: `Transcript:\n${text}` }],
@@ -380,7 +389,7 @@ export default function App() {
       });
 
       const data = await res.json();
-      const content = data.content?.[0]?.text;
+      const content = data.content?.find((b: { type: string }) => b.type === "text")?.text;
       if (!content) throw new Error("No analysis");
 
       const cleaned = content.replace(/```json\s*|```\s*/g, "").trim();
@@ -498,7 +507,7 @@ export default function App() {
           <div className="briefing-tabs">
             {(["profile","approach","nlp"] as const).map(t => (
               <button key={t} className={`tab ${briefingTab === t ? "active" : ""}`} onClick={() => setBriefingTab(t)}>
-                {t === "profile" ? "Psych Profile" : t === "approach" ? "Approach" : "NLP & Influence"}
+                {t === "profile" ? "Psych Profile" : t === "approach" ? "Approach" : "Influence"}
               </button>
             ))}
           </div>
@@ -525,8 +534,8 @@ export default function App() {
             )}
             {briefingTab === "nlp" && (
               <div className="fade-in">
-                <div className="brief-section"><h3>NLP & Influence Patterns</h3>
-                  <p className="nlp-intro">These patterns operate below conscious awareness. Use them ethically.</p>
+                <div className="brief-section"><h3>Influence Patterns</h3>
+                  <p className="nlp-intro">People often notice these. Use the ones you'd be fine being caught using.</p>
                   {scenario.briefing.nlpTechniques.map((t, i) => <div key={i} className="nlp-brief-item"><span className="nlp-icon">◈</span><p>{t}</p></div>)}
                 </div>
               </div>

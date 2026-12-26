@@ -46,8 +46,8 @@ let allScenarios: [Scenario] = [
             ],
             powerDynamic: "She holds all the power. Your only leverage is making her WANT to help you.",
             nlpTechniques: [
-                "Pacing & Leading \u{2014} match her busy energy, then guide toward helpfulness",
-                "Embedded commands \u{2014} \u{2018}I\u{2019}d love for you to find us a spot\u{2019}",
+                "Match, then ask \u{2014} match her busy energy, then guide toward helpfulness",
+                "Plain request \u{2014} \u{2018}I\u{2019}d love for you to find us a spot\u{2019}",
                 "Future pacing \u{2014} \u{2018}Next time I\u{2019}ll plan ahead, but tonight I had to come\u{2019}",
                 "Pattern interrupt \u{2014} break her autopilot rejection script"
             ]
@@ -99,7 +99,7 @@ let allScenarios: [Scenario] = [
             nlpTechniques: [
                 "Presupposition \u{2014} \u{2018}Which way is the main room?\u{2019}",
                 "Pacing their reality \u{2014} \u{2018}I know it\u{2019}s hectic, I\u{2019}ll be quick\u{2019}",
-                "Embedded command \u{2014} \u{2018}Just let me grab my badge\u{2019}",
+                "Plain request \u{2014} \u{2018}Just let me grab my badge\u{2019}",
                 "Anchoring \u{2014} names, companies, specific details"
             ]
         )
@@ -152,7 +152,7 @@ let allScenarios: [Scenario] = [
             nlpTechniques: [
                 "Pattern interrupt \u{2014} break the pitch script she\u{2019}s been hearing",
                 "Pacing her state \u{2014} \u{2018}I know you\u{2019}re exhausted from today\u{2019}",
-                "Embedded command \u{2014} \u{2018}When you look at our numbers Tuesday...\u{2019}",
+                "Presupposition \u{2014} \u{2018}When you look at our numbers Tuesday...\u{2019}",
                 "Anchoring to identity \u{2014} reference her founder past, not investor present"
             ]
         )
@@ -202,7 +202,7 @@ let allScenarios: [Scenario] = [
             powerDynamic: "He holds the decision, but you hold the narrative. If you control the story of your growth, you control the frame.",
             nlpTechniques: [
                 "Reframing \u{2014} turn failure into a competence signal",
-                "Pacing & Leading \u{2014} match his analytical style, then lead to vision",
+                "Match, then ask \u{2014} match his analytical style, then lead to vision",
                 "Future pacing \u{2014} \u{2018}When we close this round and hit these milestones...\u{2019}",
                 "Anchoring \u{2014} anchor to the strongest part of meeting one before addressing the weak"
             ]
@@ -255,9 +255,9 @@ let allScenarios: [Scenario] = [
             powerDynamic: "She wants you more than she\u{2019}s showing. Your leverage is that she\u{2019}s already committed \u{2014} reopening the search is painful.",
             nlpTechniques: [
                 "Collaborative language \u{2014} \u{2018}we\u{2019}, \u{2018}together\u{2019}, \u{2018}make this work\u{2019}",
-                "Embedded command \u{2014} \u{2018}When you go back to finance with this...\u{2019}",
+                "Presupposition \u{2014} \u{2018}When you go back to finance with this...\u{2019}",
                 "Anchoring \u{2014} state your target number early so it anchors the negotiation",
-                "Pacing agreement \u{2014} get her saying yes to small things first"
+                "Common ground \u{2014} start with something you both really agree on"
             ]
         )
     ),
@@ -310,7 +310,7 @@ let allScenarios: [Scenario] = [
                 "Mirroring \u{2014} match his energy and pace",
                 "Open loops \u{2014} leave interesting threads unfinished to create pull",
                 "Embedded compliment \u{2014} \u{2018}You seem like someone who sees things others miss\u{2019}",
-                "Yes-set \u{2014} light agreements that build rapport momentum"
+                "Common ground \u{2014} name one thing you both really think"
             ]
         )
     ),
@@ -359,7 +359,7 @@ let allScenarios: [Scenario] = [
             powerDynamic: "She holds the calendar. Your leverage is being memorable and making the meeting feel like a net positive for her.",
             nlpTechniques: [
                 "Specificity as a trust signal \u{2014} details prove you were present",
-                "Embedded command \u{2014} \u{2018}When we sit down next week...\u{2019}",
+                "Presupposition \u{2014} \u{2018}When we sit down next week...\u{2019}",
                 "Reciprocity \u{2014} offer something of value before asking",
                 "Scarcity \u{2014} \u{2018}I know your time is precious, so just 20 minutes\u{2019}"
             ]
@@ -411,7 +411,7 @@ let allScenarios: [Scenario] = [
             powerDynamic: "She has all the power. But she\u{2019}s also looking for exactly this \u{2014} someone bringing her opportunities. Your leverage is the quality of your insight.",
             nlpTechniques: [
                 "Anchoring \u{2014} $2M in the first sentence sets the frame",
-                "Embedded command \u{2014} \u{2018}When your team looks at this model...\u{2019}",
+                "Presupposition \u{2014} \u{2018}When your team looks at this model...\u{2019}",
                 "Presupposition \u{2014} speak as if the next step is already happening",
                 "Authority matching \u{2014} match her direct, efficient communication style"
             ]
@@ -466,7 +466,7 @@ let allScenarios: [Scenario] = [
             nlpTechniques: [
                 "Pacing his emotion \u{2014} match his seriousness before pivoting",
                 "Reframing \u{2014} turn the crisis into proof of your commitment",
-                "Embedded command \u{2014} \u{2018}When we deliver the next phase ahead of schedule...\u{2019}",
+                "Presupposition \u{2014} \u{2018}When we deliver the next phase ahead of schedule...\u{2019}",
                 "Future pacing \u{2014} paint the picture of restored trust",
                 "Labeling \u{2014} \u{2018}It sounds like this made you question whether you could count on us\u{2019}"
             ]
@@ -569,10 +569,10 @@ let allScenarios: [Scenario] = [
             ],
             powerDynamic: "Raymond has absolute power in this lobby. Only path is through his trust.",
             nlpTechniques: [
-                "Pacing & Leading \u{2014} match his professionalism, lead to helpfulness",
+                "Match, then ask \u{2014} match his professionalism, lead to helpfulness",
                 "Reframing \u{2014} \u{2018}unauthorized visitor\u{2019} \u{2192} \u{2018}future resident meeting the team\u{2019}",
                 "Embedded compliment \u{2014} \u{2018}Buildings like this are rare because of people like you\u{2019}",
-                "Yes-set \u{2014} get small agreements before the big ask"
+                "One real yes \u{2014} ask for something small they already agree with"
             ]
         )
     ),

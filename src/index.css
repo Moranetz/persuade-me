@@ -3,7 +3,7 @@
 :root {
   --bg: #08080D; --surface: #0F0F17; --surface2: #14141F;
   --border: rgba(255,255,255,0.06); --border2: rgba(255,255,255,0.1);
-  --text: #E8E8ED; --text-dim: #8888A0; --text-muted: #555566;
+  --text: #E8E8ED; --text-dim: #CCCCD6; --text-muted: #B1B1C1;
   --accent: #22D1EE; --purple: #A78BFA; --orange: #FF6B35;
   --yellow: #F7C948; --green: #34D399; --pink: #F472B6; --red: #EF4444;
   --font-display: 'Instrument Serif', Georgia, serif;

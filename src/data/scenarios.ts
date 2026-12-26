@@ -1,4 +1,4 @@
-import { Scenario } from "../types";
+import type { Scenario } from "../types";
 
 export const scenarios: Scenario[] = [
   // ═══ ACCESS ═══
@@ -31,7 +31,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["Walk up with relaxed confidence. Don't hover. Smile like you're greeting someone you know.", "'[Chef's name] came up in conversation recently. Had to come see what the fuss was about.'", "'I know you're slammed. Not giving you a sob story. Happy at the bar if that's easier.'"],
       landmines: ["'I know you're fully booked BUT...' — frames you as a problem", "Name-dropping people you clearly don't know", "Showing entitlement or frustration", "Clumsy bribes — she'll remember your face"],
       powerDynamic: "She holds all the power. Your only leverage is making her WANT to help you.",
-      nlpTechniques: ["Pacing & Leading — match her busy energy, then guide toward helpfulness", "Embedded commands — 'I'd love for you to find us a spot'", "Future pacing — 'Next time I'll plan ahead, but tonight I had to come'", "Pattern interrupt — break her autopilot rejection script"]
+      nlpTechniques: ["Match, then ask — match her busy energy, then guide toward helpfulness", "Plain request — 'I'd love for you to find us a spot'", "Future pacing — 'Next time I'll plan ahead, but tonight I had to come'", "Pattern interrupt — break her autopilot rejection script"]
     }
   },
   {
@@ -63,7 +63,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["Look at your phone like you got a text: 'Sorry I'm late. [Name] told me to come straight up.'", "'Think my name might be under [plausible company]. My team set this up — you know how it is.'", "If you overheard names: 'I'm here with [name]'s group. Did they check in?'"],
       landmines: ["'Can I get in?' — marks you as an outsider", "Hovering or looking nervous", "Getting confrontational if questioned", "Elaborate stories — keep it simple"],
       powerDynamic: "Jordan has positional power but low confidence in using it. Your confidence IS your credential.",
-      nlpTechniques: ["Presupposition — 'Which way is the main room?'", "Pacing their reality — 'I know it's hectic, I'll be quick'", "Embedded command — 'Just let me grab my badge'", "Anchoring — names, companies, specific details"]
+      nlpTechniques: ["Presupposition — 'Which way is the main room?'", "Pacing their reality — 'I know it's hectic, I'll be quick'", "Plain request — 'Just let me grab my badge'", "Anchoring — names, companies, specific details"]
     }
   },
 
@@ -97,7 +97,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["'I know you've heard 30 pitches. Not giving you #31. Can I tell you one thing about [market] nobody mentioned?'", "'Quick question — when you sold [her company], what did you wish you'd figured out earlier? Because I think we cracked that.'", "'15-second version. If it's not interesting, I'll get you a fresh drink.'"],
       landmines: ["Opening with 'We're disrupting...' or 'We're like Uber for...'", "Talking product before problem", "Being vague about numbers", "Not having a specific ask"],
       powerDynamic: "She holds capital. But you hold what she wants: the next great deal. Frame yourself as an opportunity she'd regret missing.",
-      nlpTechniques: ["Pattern interrupt — break the pitch script she's been hearing", "Pacing her state — 'I know you're exhausted from today'", "Embedded command — 'When you look at our numbers Tuesday...'", "Anchoring to identity — reference her founder past, not investor present"]
+      nlpTechniques: ["Pattern interrupt — break the pitch script she's been hearing", "Pacing her state — 'I know you're exhausted from today'", "Presupposition — 'When you look at our numbers Tuesday...'", "Anchoring to identity — reference her founder past, not investor present"]
     }
   },
   {
@@ -129,7 +129,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["'Marcus, before we start — I want to address last time. I didn't have my unit economics sharp, and you noticed. Here's what I did about it.'", "'I know I left you with a question mark last time. I'd rather earn this meeting than pretend it didn't happen.'", "'I thought about your question for a week. You were right to push on it. Here's what I found.'"],
       landmines: ["Pretending the first meeting went well", "Being defensive about the fumble", "Over-preparing to the point of seeming scripted", "Not having actual new data to present"],
       powerDynamic: "He holds the decision, but you hold the narrative. If you control the story of your growth, you control the frame.",
-      nlpTechniques: ["Reframing — turn failure into a competence signal", "Pacing & Leading — match his analytical style, then lead to vision", "Future pacing — 'When we close this round and hit these milestones...'", "Anchoring — anchor to the strongest part of meeting one before addressing the weak"]
+      nlpTechniques: ["Reframing — turn failure into a competence signal", "Match, then ask — match his analytical style, then lead to vision", "Future pacing — 'When we close this round and hit these milestones...'", "Anchoring — anchor to the strongest part of meeting one before addressing the weak"]
     }
   },
 
@@ -163,7 +163,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["'Rachel, I'm thrilled about this role and I want to make it work. I want to be transparent — the number is below what I'm seeing in market.'", "'I know you probably have a range. Can you help me understand where there's flexibility?'", "'If we can close the gap, I can give you an answer today.'"],
       landmines: ["Ultimatums — 'I need X or I walk'", "Vague complaints about the number without data", "Comparing to specific people at the company", "Accepting too quickly out of fear"],
       powerDynamic: "She wants you more than she's showing. Your leverage is that she's already committed — reopening the search is painful.",
-      nlpTechniques: ["Collaborative language — 'we', 'together', 'make this work'", "Embedded command — 'When you go back to finance with this...'", "Anchoring — state your target number early so it anchors the negotiation", "Pacing agreement — get her saying yes to small things first"]
+      nlpTechniques: ["Collaborative language — 'we', 'together', 'make this work'", "Presupposition — 'When you go back to finance with this...'", "Anchoring — state your target number early so it anchors the negotiation", "Common ground — start with something you both really agree on"]
     }
   },
 
@@ -197,7 +197,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["'That [sticker/item] — is that from [educated guess]? I've been curious about that.'", "'Hey, sorry to interrupt — I just moved here and I'm trying to find the soul of this city. You look like someone who knows where it is.'", "'I couldn't help overhearing your call — sounds like you're building something interesting. I'm [name], just landed here from [city].'"],
       landmines: ["'What do you do?' as an opener — too transactional", "Immediately pitching yourself or your company", "Asking for introductions in the first conversation", "Making it about what you need vs genuine connection"],
       powerDynamic: "He has the social capital. You earn access by being interesting, not by asking for it.",
-      nlpTechniques: ["Mirroring — match his energy and pace", "Open loops — leave interesting threads unfinished to create pull", "Embedded compliment — 'You seem like someone who sees things others miss'", "Yes-set — light agreements that build rapport momentum"]
+      nlpTechniques: ["Mirroring — match his energy and pace", "Open loops — leave interesting threads unfinished to create pull", "Embedded compliment — 'You seem like someone who sees things others miss'", "Common ground — name one thing you both really think"]
     }
   },
   {
@@ -229,7 +229,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["Subject: 'Following up on [specific thing she mentioned] — and a slight disagreement'", "'You mentioned [specific thing]. I've been thinking about it and I actually think [nuanced pushback]. Would love 20 minutes to explore that.'", "'Not a 'pick your brain' email, I promise. I have a specific question about [topic] and I think you're the only person who'd have this perspective.'"],
       landmines: ["'Great meeting you! Would love to pick your brain sometime' — instant archive", "Long emails — she'll stop reading after line 3", "Vague meeting requests with no agenda", "Waiting more than a week to follow up"],
       powerDynamic: "She holds the calendar. Your leverage is being memorable and making the meeting feel like a net positive for her.",
-      nlpTechniques: ["Specificity as a trust signal — details prove you were present", "Embedded command — 'When we sit down next week...'", "Reciprocity — offer something of value before asking", "Scarcity — 'I know your time is precious, so just 20 minutes'"]
+      nlpTechniques: ["Specificity as a trust signal — details prove you were present", "Presupposition — 'When we sit down next week...'", "Reciprocity — offer something of value before asking", "Scarcity — 'I know your time is precious, so just 20 minutes'"]
     }
   },
 
@@ -263,7 +263,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["'Linda — quick thought while I have you. I've been modeling something that could save Operations $2M annually. The mechanism is [one sentence]. Could I get 15 minutes with your team?'", "'I know your time is precious so I'll be fast. I found a $2M efficiency gap in [process]. I have the model built. Who should I show it to?'"],
       landmines: ["Mentioning that your boss blocked it", "Being vague about the impact ('could save a lot of money')", "Asking for too much time", "Seeming nervous or overly deferential"],
       powerDynamic: "She has all the power. But she's also looking for exactly this — someone bringing her opportunities. Your leverage is the quality of your insight.",
-      nlpTechniques: ["Anchoring — $2M in the first sentence sets the frame", "Embedded command — 'When your team looks at this model...'", "Presupposition — speak as if the next step is already happening", "Authority matching — match her direct, efficient communication style"]
+      nlpTechniques: ["Anchoring — $2M in the first sentence sets the frame", "Presupposition — 'When your team looks at this model...'", "Presupposition — speak as if the next step is already happening", "Authority matching — match her direct, efficient communication style"]
     }
   },
 
@@ -297,7 +297,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["'Tom, before I say anything else — I know I put you in a difficult position. You went to bat for us and we didn't deliver. I want to acknowledge that directly.'", "'I'm not going to make excuses. Here's what happened, here's what I've done about it, and here's the plan.'", "'I know you're angry. You should be. I want to earn back the trust we lost, and I'm prepared to show you how.'"],
       landmines: ["Leading with excuses or explanations", "Saying 'but' after an apology", "Minimizing the impact ('it was only 2 weeks')", "Getting defensive when he vents", "Offering discounts before addressing the emotional breach"],
       powerDynamic: "He holds the contract and the moral high ground. Your only play is radical ownership and a concrete plan that makes him feel safe.",
-      nlpTechniques: ["Pacing his emotion — match his seriousness before pivoting", "Reframing — turn the crisis into proof of your commitment", "Embedded command — 'When we deliver the next phase ahead of schedule...'", "Future pacing — paint the picture of restored trust", "Labeling — 'It sounds like this made you question whether you could count on us'"]
+      nlpTechniques: ["Pacing his emotion — match his seriousness before pivoting", "Reframing — turn the crisis into proof of your commitment", "Presupposition — 'When we deliver the next phase ahead of schedule...'", "Future pacing — paint the picture of restored trust", "Labeling — 'It sounds like this made you question whether you could count on us'"]
     }
   },
   {
@@ -363,7 +363,7 @@ export const scenarios: Scenario[] = [
       openingMoves: ["'Hey Raymond — someone takes real pride in this building. That's actually why I'm looking here.'", "'I completely understand the protocol. Honestly, that's the kind of building I want to live in.'", "'Not asking you to bend any rules. But I'd love your opinion on this place while we figure out logistics.'"],
       landmines: ["'Just let me up' — dismisses his authority", "Name-dropping impatiently", "Going over his head", "Treating him as an obstacle"],
       powerDynamic: "Raymond has absolute power in this lobby. Only path is through his trust.",
-      nlpTechniques: ["Pacing & Leading — match his professionalism, lead to helpfulness", "Reframing — 'unauthorized visitor' → 'future resident meeting the team'", "Embedded compliment — 'Buildings like this are rare because of people like you'", "Yes-set — get small agreements before the big ask"]
+      nlpTechniques: ["Match, then ask — match his professionalism, lead to helpfulness", "Reframing — 'unauthorized visitor' → 'future resident meeting the team'", "Embedded compliment — 'Buildings like this are rare because of people like you'", "One real yes — ask for something small they already agree with"]
     }
   },
 

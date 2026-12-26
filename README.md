@@ -24,7 +24,7 @@ Persuade Me is an AI-powered influence training app that drops you into 12 high-
 ## How It Works
 
 1. **Spin** -- The slot machine topic generator picks your scenario with anticipation buildup
-2. **Brief** -- Read the strategic briefing: NLP techniques, opening moves, landmines to avoid
+2. **Brief** -- Read the strategic briefing: influence techniques, opening moves, landmines to avoid
 3. **Record** -- Speak your pitch with live transcription via Web Speech API
 4. **Analyze** -- Claude AI scores your attempt against the character's psychology
 5. **Coach** -- Get checklist rankings, influence pattern detection, and rewrite suggestions

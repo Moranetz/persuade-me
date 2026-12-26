@@ -24,7 +24,8 @@ struct ClaudeAPIService {
         let systemPrompt = buildSystemPrompt(scenario: scenario)
 
         let requestBody: [String: Any] = [
-            "model": "claude-sonnet-4-20250514",
+            "model": "claude-sonnet-5-5",
+            "thinking": ["type": "disabled"],
             "max_tokens": 3000,
             "system": systemPrompt,
             "messages": [
@@ -55,7 +56,7 @@ struct ClaudeAPIService {
 
         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               let content = json["content"] as? [[String: Any]],
-              let firstContent = content.first,
+              let firstContent = content.first(where: { $0["type"] as? String == "text" }),
               let text = firstContent["text"] as? String else {
             throw ClaudeAPIError.invalidResponse
         }
@@ -144,7 +145,7 @@ struct ClaudeAPIService {
           },
           "nlp_patterns": [
             {
-              "pattern": "<e.g. Pacing & Leading, Embedded Command, Presupposition, Anchoring, Pattern Interrupt, Reframing, Future Pacing, Yes-Set, Mirroring>",
+              "pattern": "<one of: Presupposition, Anchoring, Pattern Interrupt, Reframing, Mirroring, Plain Request, Common Ground, Picturing the Result. Never credit hidden commands or yes-sets>",
               "found": <boolean>,
               "explanation": "<what they did or could have done>",
               "example": "<specific phrase example>"
