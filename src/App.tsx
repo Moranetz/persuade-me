@@ -381,7 +381,7 @@ export default function App() {
         headers: { "Content-Type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
         body: JSON.stringify({
           model: "claude-sonnet-5-5",
-          thinking: { type: "disabled" },
+          thinking: { type: "between_tools" },
           max_tokens: 3000,
           system: buildSystemPrompt(scenario),
           messages: [{ role: "user", content: `Transcript:\n${text}` }],

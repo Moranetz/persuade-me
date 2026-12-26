@@ -25,7 +25,7 @@ struct ClaudeAPIService {
 
         let requestBody: [String: Any] = [
             "model": "claude-sonnet-5-5",
-            "thinking": ["type": "disabled"],
+            "thinking": ["type": "between_tools"],
             "max_tokens": 3000,
             "system": systemPrompt,
             "messages": [
