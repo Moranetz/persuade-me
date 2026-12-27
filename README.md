@@ -2,7 +2,13 @@
 
 ![Persuade Me](preview.png)
 
-Practise persuading someone out loud. You get a situation and a person with their own fears and priorities, you record your pitch, and an AI scores the transcript against that person.
+The person deciding about you is often worrying about how they'll look.
+
+Tom hired you, a deadline was missed, and his boss could start questioning the choice. He's afraid of looking foolish for choosing you. Frank owns three flats in your building, and he's afraid his son will think he's a pushover. Neither is about you, and both will decide how it goes.
+
+You get twelve situations like these, from a sold-out restaurant to a sceptical investor. You read a short briefing, record what you'd say out loud, and an AI scores the transcript against that person's fears and priorities. Speaking matters here. A sentence that looks fine typed can fall apart when you have to say it.
+
+The person can't interrupt, so you never have to deal with the look on their face. And the briefing hands you their fears, which is the part real life leaves out. The score is an AI's guess, and nobody has compared it with how people react.
 
 ## The twelve situations
 
@@ -15,9 +21,7 @@ Practise persuading someone out loud. You get a situation and a person with thei
 | Talking to a boss | The Skip-Level Pitch |
 | Fixing a mistake | The Client Save, The Reference Rescue |
 
-You read a short briefing first. Afterwards you get a checklist of what you did and missed, and suggested rewrites.
-
-They don't interrupt or answer while you talk. You read their reaction at the end. Both the reaction and the score are an AI's guess, and nobody has compared them with how real people react.
+Afterwards you read the person's reaction, a checklist of what you did and missed, and suggested rewrites.
 
 ## Run it
 
