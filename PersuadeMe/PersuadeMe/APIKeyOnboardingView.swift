@@ -55,11 +55,12 @@ struct APIKeyOnboardingView: View {
                     let trimmed = keyInput.trimmingCharacters(in: .whitespacesAndNewlines)
                     guard !trimmed.isEmpty else { return }
                     appState.apiKey = trimmed
+                    appState.saveAPIKey()
                 }
                 .disabled(keyInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .padding(.horizontal, 32)
 
-                Text("Your key stays on your device.\nWe never store it remotely.")
+                Text("Your key is kept in this phone's Keychain.\nIt's only sent to Anthropic, with what you say.")
                     .font(.system(size: 12))
                     .foregroundStyle(Theme.textMuted)
                     .multilineTextAlignment(.center)
