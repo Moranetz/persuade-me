@@ -2,8 +2,6 @@
 
 ![Persuade Me](preview.png)
 
-The person deciding about you is often worrying about how they'll look.
-
 Tom hired you, a deadline was missed, and his boss could start questioning the choice. He's afraid of looking foolish for choosing you. Frank owns three flats in your building, and he's afraid his son will think he's a pushover. Neither is about you, and both will decide how it goes.
 
 You get twelve situations like these, from a sold-out restaurant to a sceptical investor. You read a short briefing, record what you'd say out loud, and an AI scores the transcript against that person's fears and priorities. Speaking matters here. A sentence that looks fine typed can fall apart when you have to say it.
