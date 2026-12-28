@@ -5,6 +5,7 @@ struct RecordingView: View {
     @State private var speechManager = SpeechManager()
     @State private var recordingTimer: Timer?
     @State private var startTime: Date?
+    @State private var finishing = false
     @State private var hasStartedRecording = false
 
     var body: some View {
@@ -67,9 +68,9 @@ struct RecordingView: View {
 
                 // Stop button
                 Button {
-                    stopRecording()
+                    Task { await stopRecording() }
                 } label: {
-                    Text(appState.recordingTime < 10 ? "Keep going... \(10 - appState.recordingTime)s" : "I'm done")
+                    Text(finishing ? "Getting your last words..." : appState.recordingTime < 10 ? "Keep going... \(10 - appState.recordingTime)s" : "I'm done")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
@@ -81,7 +82,7 @@ struct RecordingView: View {
                         )
                         .clipShape(RoundedRectangle(cornerRadius: 14))
                 }
-                .disabled(appState.recordingTime < 10)
+                .disabled(appState.recordingTime < 10 || finishing)
                 .padding(.horizontal, 32)
 
                 Spacer()
@@ -132,10 +133,15 @@ struct RecordingView: View {
         }
     }
 
-    private func stopRecording() {
+    @MainActor private func stopRecording() async {
+        guard !finishing else { return }
+        finishing = true
+        defer { finishing = false }
         recordingTimer?.invalidate()
         recordingTimer = nil
-        speechManager.stopRecording()
+        await speechManager.finishRecording()
+        // They left while the last words were coming in.
+        guard appState.phase == .recording else { return }
 
         let transcript = speechManager.transcript.trimmingCharacters(in: .whitespacesAndNewlines)
         appState.transcript = transcript

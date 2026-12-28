@@ -17,6 +17,8 @@ final class SpeechManager {
     private var audioLevelBuffer: [Float] = Array(repeating: 0, count: 32)
     private var bufferIndex = 0
     private var spoken = SpokenText()
+    private var lastWordsIn = false
+    private var emptyEndings = 0
 
     func requestPermissions() async -> Bool {
         let speechStatus = await withCheckedContinuation { continuation in
@@ -48,36 +50,68 @@ final class SpeechManager {
         let engine = AVAudioEngine()
         self.audioEngine = engine
 
-        let request = SFSpeechAudioBufferRecognitionRequest()
-        request.shouldReportPartialResults = true
-        request.addsPunctuation = true
-        self.recognitionRequest = request
-
         let inputNode = engine.inputNode
         let recordingFormat = inputNode.outputFormat(forBus: 0)
 
         inputNode.installTap(onBus: 0, bufferSize: 1024, format: recordingFormat) { [weak self] buffer, _ in
-            request.append(buffer)
+            self?.recognitionRequest?.append(buffer)
             self?.processAudioBuffer(buffer)
         }
+
+        spoken = SpokenText()
+        transcript = ""
+        emptyEndings = 0
+        listen()
 
         engine.prepare()
         try engine.start()
 
-        spoken = SpokenText()
+        isRecording = true
+        startDisplayLink()
+    }
+
+    /// One stretch of recognition. iOS can end one in the middle of a speech, so another takes over.
+    private func listen() {
+        let request = SFSpeechAudioBufferRecognitionRequest()
+        request.shouldReportPartialResults = true
+        request.addsPunctuation = true
+        recognitionRequest = request
+        lastWordsIn = false
+
         recognitionTask = speechRecognizer?.recognitionTask(with: request) { [weak self] result, error in
-            guard let self else { return }
+            guard let self, self.recognitionRequest === request else { return }
             if let result {
                 self.spoken.hear(result.bestTranscription.formattedString, phraseEnded: result.speechRecognitionMetadata != nil)
                 self.transcript = self.spoken.text
+                self.emptyEndings = 0
             }
-            if error != nil {
-                // Recognition ended or errored, but we keep recording
+            guard error != nil || result?.isFinal == true else { return }
+            self.spoken.close()
+            self.lastWordsIn = true
+            guard self.isRecording else { return }
+            // Several endings in a row with nothing heard means it can't listen; don't spin.
+            self.emptyEndings += 1
+            guard self.emptyEndings <= 5 else { return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + (self.emptyEndings > 1 ? 1 : 0)) { [weak self] in
+                guard let self, self.isRecording, self.recognitionRequest === request else { return }
+                self.listen()
             }
         }
+    }
 
-        isRecording = true
-        startDisplayLink()
+    /// Stops the microphone, then gives the recogniser a moment to hand back the last words.
+    func finishRecording() async {
+        guard isRecording else { return }
+        isRecording = false
+        stopDisplayLink()
+        audioEngine?.stop()
+        audioEngine?.inputNode.removeTap(onBus: 0)
+        audioEngine = nil
+        recognitionRequest?.endAudio()
+        for _ in 0..<15 where !lastWordsIn {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        stopRecording()
     }
 
     func stopRecording() {
