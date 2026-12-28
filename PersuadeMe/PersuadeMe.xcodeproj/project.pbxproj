@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8B2BEDC5E636DF777EA355B1 /* SpokenText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09DAAE94592517D52E7FE0F2 /* SpokenText.swift */; };
 		A10001001000100010001 /* PersuadeMeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10001001000100010002 /* PersuadeMeApp.swift */; };
 		A10002001000200010001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10002001000200010002 /* ContentView.swift */; };
 		A10003001000300010001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10003001000300010002 /* Assets.xcassets */; };
@@ -30,6 +31,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		09DAAE94592517D52E7FE0F2 /* SpokenText.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpokenText.swift; sourceTree = "<group>"; };
 		A10001001000100010002 /* PersuadeMeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersuadeMeApp.swift; sourceTree = "<group>"; };
 		A10002001000200010002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A10003001000300010002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -95,6 +97,7 @@
 				A10020001002000010002 /* ReviewManager.swift */,
 				A10003001000300010002 /* Assets.xcassets */,
 				D10004001000400010001 /* Preview Content */,
+				09DAAE94592517D52E7FE0F2 /* SpokenText.swift */,
 			);
 			path = PersuadeMe;
 			sourceTree = "<group>";
@@ -203,6 +206,7 @@
 				A10018001001800010001 /* CharacterPortrait.swift in Sources */,
 				A10019001001900010001 /* APIKeyOnboardingView.swift in Sources */,
 				A10020001002000010001 /* ReviewManager.swift in Sources */,
+				8B2BEDC5E636DF777EA355B1 /* SpokenText.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -414,7 +418,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
 	};
 	rootObject = E10004001000400010001 /* Project object */;
 }

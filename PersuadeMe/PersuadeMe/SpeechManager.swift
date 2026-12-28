@@ -16,6 +16,7 @@ final class SpeechManager {
     private var displayLink: CADisplayLink?
     private var audioLevelBuffer: [Float] = Array(repeating: 0, count: 32)
     private var bufferIndex = 0
+    private var spoken = SpokenText()
 
     func requestPermissions() async -> Bool {
         let speechStatus = await withCheckedContinuation { continuation in
@@ -63,10 +64,12 @@ final class SpeechManager {
         engine.prepare()
         try engine.start()
 
+        spoken = SpokenText()
         recognitionTask = speechRecognizer?.recognitionTask(with: request) { [weak self] result, error in
             guard let self else { return }
             if let result {
-                self.transcript = result.bestTranscription.formattedString
+                self.spoken.hear(result.bestTranscription.formattedString, phraseEnded: result.speechRecognitionMetadata != nil)
+                self.transcript = self.spoken.text
             }
             if error != nil {
                 // Recognition ended or errored, but we keep recording
