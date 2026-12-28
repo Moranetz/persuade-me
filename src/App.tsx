@@ -319,13 +319,16 @@ export default function App() {
           for (let i = e.resultIndex; i < e.results.length; i++) {
             const t = e.results[i][0].transcript;
             if (e.results[i].isFinal) final += t + " ";
-            else interim = t;
+            else interim += t;
           }
           const combined = final + interim;
           setTranscript(combined);
           transcriptRef.current = combined;
         };
-        rec.onerror = () => {};
+        rec.onerror = (e: any) => {
+          // Without permission it would stop and start for ever.
+          if (e.error === "not-allowed" || e.error === "service-not-allowed") rec.onend = null;
+        };
         rec.onend = () => { if (mediaRecorderRef.current?.state === "recording") try { rec.start(); } catch {} };
         rec.start();
         recognitionRef.current = rec;
