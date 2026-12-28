@@ -67,6 +67,7 @@ final class AppState {
         guard let scenario = currentScenario else { return }
         transcript = text
         error = nil
+        revealStep = 0
         phase = .processing
         processingStep = "Reading \(scenario.character.name)'s reaction..."
         do {

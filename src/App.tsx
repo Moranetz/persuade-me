@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { readReview, statusMessage } from "./lib/reviewError";
+import { readReview, statusMessage, wasSaid } from "./lib/reviewError";
 import type { Scenario, AnalysisResult, AppPhase } from "./types";
 import { scenarios, getRandomScenario, categoryLabels, categoryColors, categoryIcons } from "./data/scenarios";
 
@@ -299,6 +299,18 @@ export default function App() {
   };
 
   const startRecording = async () => {
+    // Start clean: a retry that hears nothing must not send the last speech again.
+    setTranscript("");
+    transcriptRef.current = "";
+    setAnalysis(null);
+    setShowBurst(false);
+    setRevealStep(0);
+    setError(null);
+    if (!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)) {
+      setError("This browser can't turn speech into text, so there would be nothing to review. Try Chrome or Safari.");
+      setPhase("scenario");
+      return;
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
@@ -416,6 +428,9 @@ export default function App() {
       setPhase("scenario");
     }
   };
+
+  // Only words that were really spoken get quotation marks.
+  const quoted = (q: string) => wasSaid(q, transcript) ? `"${q}"` : `${q} (the reviewer's wording, not in your transcript)`;
 
   const handleNewScenario = () => { cleanup(); setPhase("generating"); };
   const fmtTime = (s: number) => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
@@ -637,7 +652,7 @@ export default function App() {
                     <div className="checklist-check">{item.hit ? "✓" : "○"}</div>
                     <div className="checklist-body">
                       <div className="checklist-label">{item.label}</div>
-                      {item.hit && item.quote && <div className="checklist-quote">"{item.quote}"</div>}
+                      {item.hit && item.quote && <div className="checklist-quote">{quoted(item.quote)}</div>}
                       <div className="checklist-explanation">{item.explanation}</div>
                       {item.effectOnCharacter && (
                         <div className="checklist-effect"><span className="effect-avatar">{scenario.character.avatar}</span>{item.effectOnCharacter}</div>
@@ -652,10 +667,10 @@ export default function App() {
           {revealStep >= 4 && (
             <>
               <section className="result-section reveal"><h3 className="section-title">🔥 Strongest Moment</h3>
-                <div className="moment-card moment-strong"><blockquote>"{analysis.strongest_moment.quote}"</blockquote><p>{analysis.strongest_moment.explanation}</p></div>
+                <div className="moment-card moment-strong"><blockquote>{quoted(analysis.strongest_moment.quote)}</blockquote><p>{analysis.strongest_moment.explanation}</p></div>
               </section>
               <section className="result-section reveal"><h3 className="section-title">⚠️ Weakest Moment</h3>
-                <div className="moment-card moment-weak"><blockquote>"{analysis.weakest_moment.quote}"</blockquote><p>{analysis.weakest_moment.explanation}</p>
+                <div className="moment-card moment-weak"><blockquote>{quoted(analysis.weakest_moment.quote)}</blockquote><p>{analysis.weakest_moment.explanation}</p>
                   {analysis.weakest_moment.alternativePhrase && <div className="alt-phrase"><span className="alt-label">Try instead:</span> "{analysis.weakest_moment.alternativePhrase}"</div>}
                 </div>
               </section>
@@ -665,7 +680,7 @@ export default function App() {
                     <div key={i} className={`nlp-card ${p.found ? "nlp-found" : "nlp-missed"}`}>
                       <div className="nlp-header"><span className={`nlp-dot ${p.found ? "dot-found" : "dot-missed"}`} />{p.pattern}</div>
                       <p>{p.explanation}</p>
-                      {p.example && <div className="nlp-example">"{p.example}"</div>}
+                      {p.example && <div className="nlp-example">{quoted(p.example)}</div>}
                     </div>
                   ))}
                 </div>

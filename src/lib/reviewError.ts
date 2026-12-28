@@ -20,3 +20,12 @@ export function readReview(data: { stop_reason?: string; content?: { type: strin
     throw new Error("The review came back in a form this page can't read. Send it again.");
   }
 }
+
+const plain = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+
+/** Whether a quoted passage is in the transcript, ignoring case, punctuation and "..." between parts. */
+export function wasSaid(quote: string, transcript: string): boolean {
+  const said = ` ${plain(transcript)} `;
+  const parts = quote.split(/\.{3}|\u2026/).map(plain).filter(Boolean);
+  return parts.length > 0 && parts.every((p) => said.includes(` ${p} `));
+}

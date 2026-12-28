@@ -216,7 +216,7 @@ struct ResultsView: View {
                     .foregroundStyle(item.hit ? .white : Theme.textSecondary)
 
                 if item.hit, let quote = item.quote {
-                    Text("\"\(quote)\"")
+                    Text(quoted(quote))
                         .font(.system(size: 13))
                         .foregroundStyle(Theme.teal.opacity(0.8))
                         .italic()
@@ -261,7 +261,7 @@ struct ResultsView: View {
             sectionTitle("Strongest Moment", systemImage: "flame.fill", color: Theme.green)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("\"\(analysis.strongest_moment.quote)\"")
+                Text(quoted(analysis.strongest_moment.quote))
                     .font(.system(size: 15))
                     .foregroundStyle(.white)
                     .italic()
@@ -284,7 +284,7 @@ struct ResultsView: View {
             sectionTitle("Weakest Moment", systemImage: "exclamationmark.triangle.fill", color: Theme.orange)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text("\"\(analysis.weakest_moment.quote)\"")
+                Text(quoted(analysis.weakest_moment.quote))
                     .font(.system(size: 15))
                     .foregroundStyle(.white)
                     .italic()
@@ -344,7 +344,7 @@ struct ResultsView: View {
                             .lineLimit(3)
 
                         if let example = pattern.example {
-                            Text("\"\(example)\"")
+                            Text(quoted(example))
                                 .font(.system(size: 11))
                                 .foregroundStyle(Theme.teal.opacity(0.7))
                                 .italic()
@@ -453,6 +453,11 @@ struct ResultsView: View {
 
     // MARK: - Transcript
 
+    /// Only words that were really spoken get quotation marks.
+    private func quoted(_ quote: String) -> String {
+        wasSaid(quote, in: appState.transcript) ? "\"\(quote)\"" : "\(quote) (the reviewer's wording, not in your transcript)"
+    }
+
     @ViewBuilder
     private func transcriptSection() -> some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -502,4 +507,14 @@ struct ResultsView: View {
                 .foregroundStyle(.white)
         }
     }
+}
+
+/// Whether a quoted passage is in the transcript, ignoring case, punctuation and "..." between parts.
+func wasSaid(_ quote: String, in transcript: String) -> Bool {
+    func plain(_ t: String) -> String {
+        t.lowercased().components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }.joined(separator: " ")
+    }
+    let said = " \(plain(transcript)) "
+    let parts = quote.replacingOccurrences(of: "...", with: "\u{2026}").components(separatedBy: "\u{2026}").map(plain).filter { !$0.isEmpty }
+    return !parts.isEmpty && parts.allSatisfy { said.contains(" \($0) ") }
 }
