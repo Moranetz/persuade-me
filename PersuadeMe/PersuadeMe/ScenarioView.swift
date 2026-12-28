@@ -115,6 +115,20 @@ struct ScenarioView: View {
                             .padding(12)
                             .background(Theme.orange.opacity(0.1))
                             .clipShape(RoundedRectangle(cornerRadius: 8))
+                        if appState.transcript.count >= 10 {
+                            Button("Send the same speech again") {
+                                Task { await appState.review(appState.transcript) }
+                            }
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(Theme.gold)
+                            .frame(minHeight: 44)
+                        }
+                        if error.contains("Settings") {
+                            Button("Open Settings") { appState.showSettings = true }
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(Theme.gold)
+                                .frame(minHeight: 44)
+                        }
                     }
 
                     // Actions

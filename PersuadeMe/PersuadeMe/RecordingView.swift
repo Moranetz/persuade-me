@@ -151,47 +151,7 @@ struct RecordingView: View {
 
         Task {
             try? await Task.sleep(for: .seconds(1))
-            await analyzeTranscript(transcript)
-        }
-    }
-
-    private func analyzeTranscript(_ text: String) async {
-        guard let scenario = appState.currentScenario else { return }
-        appState.processingStep = "Reading \(scenario.character.name)'s reaction..."
-
-        do {
-            let result = try await ClaudeAPIService.analyze(
-                transcript: text,
-                scenario: scenario,
-                apiKey: appState.apiKey
-            )
-            await MainActor.run {
-                appState.analysis = result
-                appState.showBurst = true
-                // Review managed by play-time tracker
-                
-
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
-                    appState.phase = .results
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
-                    appState.revealStep = 1
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                    appState.revealStep = 2
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) {
-                    appState.revealStep = 3
-                }
-                DispatchQueue.main.asyncAfter(deadline: .now() + 3.4) {
-                    appState.revealStep = 4
-                }
-            }
-        } catch {
-            await MainActor.run {
-                appState.error = error.localizedDescription
-                appState.phase = .scenario
-            }
+            await appState.review(transcript)
         }
     }
 

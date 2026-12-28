@@ -61,6 +61,27 @@ final class AppState {
         APIKeyStore.save(apiKey)
     }
 
+    /// Sends a speech for review. If that fails the speech is kept, so it can be sent again without re-recording.
+    @MainActor
+    func review(_ text: String) async {
+        guard let scenario = currentScenario else { return }
+        transcript = text
+        error = nil
+        phase = .processing
+        processingStep = "Reading \(scenario.character.name)'s reaction..."
+        do {
+            analysis = try await ClaudeAPIService.analyze(transcript: text, scenario: scenario, apiKey: apiKey)
+            showBurst = true
+            try? await Task.sleep(for: .seconds(0.6)); phase = .results
+            for step in 1...4 {
+                try? await Task.sleep(for: .seconds(0.7)); revealStep = step
+            }
+        } catch {
+            self.error = (error as? URLError).map { _ in "Couldn't reach Anthropic. Check your connection, then send it again." } ?? error.localizedDescription
+            phase = .scenario
+        }
+    }
+
     func selectScenario(_ scenario: Scenario) {
         currentScenario = scenario
         error = nil

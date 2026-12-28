@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import { readReview, statusMessage } from "./lib/reviewError";
 import type { Scenario, AnalysisResult, AppPhase } from "./types";
 import { scenarios, getRandomScenario, categoryLabels, categoryColors, categoryIcons } from "./data/scenarios";
 
@@ -365,6 +366,8 @@ export default function App() {
 
   const analyzeTranscript = async (text: string) => {
     if (!scenario) return;
+    setError(null);
+    setPhase("processing");
     setProcessingStep(`Reading ${scenario.character.name}'s reaction...`);
 
     try {
@@ -382,18 +385,18 @@ export default function App() {
         body: JSON.stringify({
           model: "claude-sonnet-5-5",
           thinking: { type: "between_tools" },
-          max_tokens: 3000,
+          max_tokens: 8000,  // 8-12 checklist items with quotes; 3000 could cut the review off
           system: buildSystemPrompt(scenario),
           messages: [{ role: "user", content: `Transcript:\n${text}` }],
         }),
       });
 
-      const data = await res.json();
-      const content = data.content?.find((b: { type: string }) => b.type === "text")?.text;
-      if (!content) throw new Error("No analysis");
-
-      const cleaned = content.replace(/```json\s*|```\s*/g, "").trim();
-      const result: AnalysisResult = JSON.parse(cleaned);
+      if (!res.ok) {
+        // A key that was refused is forgotten, so the next try asks for a new one.
+        if (res.status === 401 || res.status === 403) { try { localStorage.removeItem("pm_anthropic_key"); } catch {} }
+        throw new Error(statusMessage(res.status, await res.text()));
+      }
+      const result: AnalysisResult = readReview(await res.json());
       result.checklist.sort((a, b) => a.rank - b.rank);
 
       setAnalysis(result);
@@ -406,7 +409,7 @@ export default function App() {
       setTimeout(() => setRevealStep(4), 3400);
     } catch (err) {
       console.error(err);
-      setError("Analysis failed. Check console.");
+      setError(err instanceof TypeError ? "Couldn't reach Anthropic. Check your connection, then send it again." : (err as Error).message);
       setPhase("scenario");
     }
   };
@@ -490,6 +493,9 @@ export default function App() {
 
           {error && <p className="error-text">{error}</p>}
           <div className="scenario-actions">
+            {error && transcript.trim().length >= 10 && (
+              <button className="btn-ghost" onClick={() => analyzeTranscript(transcript.trim())}>Send the same speech again</button>
+            )}
             <button className="btn-primary btn-glow" onClick={() => { setBriefingTab("profile"); setPhase("briefing"); }}>Read the Strategic Brief →</button>
             <button className="btn-ghost" onClick={handleNewScenario}>Different scenario</button>
           </div>

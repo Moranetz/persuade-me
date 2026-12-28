@@ -5,13 +5,15 @@ enum ClaudeAPIError: LocalizedError {
     case networkError(String)
     case invalidResponse
     case parseError(String)
+    case stopped(String)
 
     var errorDescription: String? {
         switch self {
         case .noAPIKey: return "No API key set. Go to Settings to add your Claude API key."
         case .networkError(let msg): return "Network error: \(msg)"
         case .invalidResponse: return "Invalid response from Claude API."
-        case .parseError(let msg): return "Failed to parse analysis: \(msg)"
+        case .parseError: return "The review came back in a form the app can't read. Send it again."
+        case .stopped(let msg): return msg
         }
     }
 }
@@ -26,7 +28,7 @@ struct ClaudeAPIService {
         let requestBody: [String: Any] = [
             "model": "claude-sonnet-5-5",
             "thinking": ["type": "between_tools"],
-            "max_tokens": 3000,
+            "max_tokens": 8000,  // 8-12 checklist items with quotes; 3000 could cut the review off
             "system": systemPrompt,
             "messages": [
                 ["role": "user", "content": "Transcript:\n\(transcript)"]
@@ -51,23 +53,27 @@ struct ClaudeAPIService {
 
         guard httpResponse.statusCode == 200 else {
             let body = String(data: data, encoding: .utf8) ?? "Unknown error"
-            throw ClaudeAPIError.networkError("HTTP \(httpResponse.statusCode): \(body)")
+            throw ClaudeAPIError.stopped(message(status: httpResponse.statusCode, body: body))
         }
 
         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any],
-              let content = json["content"] as? [[String: Any]],
-              let firstContent = content.first(where: { $0["type"] as? String == "text" }),
+              let content = json["content"] as? [[String: Any]] else {
+            throw ClaudeAPIError.invalidResponse
+        }
+        switch json["stop_reason"] as? String {
+        case "refusal":    throw ClaudeAPIError.stopped("The model declined to review this one.")
+        case "max_tokens": throw ClaudeAPIError.stopped("The review was cut off before it finished. Send it again.")
+        default: break
+        }
+        guard let firstContent = content.first(where: { $0["type"] as? String == "text" }),
               let text = firstContent["text"] as? String else {
             throw ClaudeAPIError.invalidResponse
         }
 
-        let cleaned = text
-            .replacingOccurrences(of: "```json", with: "")
-            .replacingOccurrences(of: "```", with: "")
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-
-        guard let resultData = cleaned.data(using: .utf8) else {
-            throw ClaudeAPIError.parseError("Could not encode response as data")
+        // The JSON object in the reply, without any words or fences around it.
+        guard let a = text.firstIndex(of: "{"), let z = text.lastIndex(of: "}"), a < z,
+              let resultData = String(text[a...z]).data(using: .utf8) else {
+            throw ClaudeAPIError.parseError("no JSON in the reply")
         }
 
         do {
@@ -93,6 +99,18 @@ struct ClaudeAPIService {
             return result
         } catch {
             throw ClaudeAPIError.parseError(error.localizedDescription)
+        }
+    }
+
+    /// A sentence a person can act on, never the server's own JSON.
+    private static func message(status: Int, body: String) -> String {
+        switch status {
+        case 401, 403: return "Anthropic didn't accept your key. Check it in Settings, then send it again."
+        case 402: return "The Anthropic account for this key is out of credit."
+        case 400 where body.lowercased().contains("credit balance"): return "The Anthropic account for this key is out of credit."
+        case 429: return "Too many requests for this key right now. Wait a minute, then send it again."
+        case 500...: return "Anthropic is busy or down. Wait a minute, then send it again."
+        default: return "Anthropic refused the request (error \(status))."
         }
     }
 
