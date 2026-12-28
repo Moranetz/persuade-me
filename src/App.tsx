@@ -242,6 +242,10 @@ function ParticleBurst({ active, success }: { active: boolean; success: boolean 
 /* ═══════════════════════════════════════════════════════
    MAIN APP
    ═══════════════════════════════════════════════════════ */
+const savedKey = () => {
+  try { return (localStorage.getItem("pm_anthropic_key") || "").trim(); } catch { return ""; }
+};
+
 export default function App() {
   const [phase, setPhase] = useState<AppPhase>("landing");
   const [scenario, setScenario] = useState<Scenario | null>(null);
@@ -388,7 +392,7 @@ export default function App() {
     try {
       // BYOK: key stays in the browser, sent only to Anthropic.
       let key = "";
-      try { key = (localStorage.getItem("pm_anthropic_key") || "").trim(); } catch {}
+      key = savedKey();
       if (!key && typeof window !== "undefined") {
         key = (window.prompt("Paste your Anthropic API key to run the analysis. It stays in your browser and is sent only to Anthropic.") || "").trim();
         if (key) { try { localStorage.setItem("pm_anthropic_key", key); } catch {} }
@@ -513,6 +517,9 @@ export default function App() {
           <div className="scenario-actions">
             {error && transcript.trim().length >= 10 && (
               <button className="btn-ghost" onClick={() => analyzeTranscript(transcript.trim())}>Send the same speech again</button>
+            )}
+            {error && transcript.trim().length >= 10 && savedKey() && (
+              <button className="btn-ghost" onClick={() => { try { localStorage.removeItem("pm_anthropic_key"); } catch {} setError("Your saved key is gone. Send your speech again and you'll be asked for a new one."); }}>Use a different key</button>
             )}
             <button className="btn-primary btn-glow" onClick={() => { setBriefingTab("profile"); setPhase("briefing"); }}>Read the Strategic Brief →</button>
             <button className="btn-ghost" onClick={handleNewScenario}>Different scenario</button>
